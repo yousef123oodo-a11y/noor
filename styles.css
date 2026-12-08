@@ -302,6 +302,8 @@ html[data-theme="gold"] .btn-threads { background: var(--accent); color: var(--a
 @keyframes revealUp { from { opacity: 0; transform: translateY(16px); } }
 
 /* ================= Cards ================= */
+.card[id] { scroll-margin-top: 86px; }
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -345,8 +347,8 @@ html[data-theme="gold"] .btn-threads { background: var(--accent); color: var(--a
   gap: 14px;
 }
 @media (min-width: 880px) {
-  .grid { grid-template-columns: 1fr 1fr; gap: 18px; }
-  .preview-card { grid-row: span 2; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .preview-card { order: -1; }
 }
 
 /* ================= Status ================= */
@@ -539,7 +541,7 @@ html[data-theme="gold"] .btn-threads { background: var(--accent); color: var(--a
 .tab.active { color: var(--accent); background: var(--accent-soft); }
 
 @media (max-width: 879px) {
-  .tabbar { display: flex; }
+  body.app-open .tabbar { display: flex; }
 }
 
 .toast {

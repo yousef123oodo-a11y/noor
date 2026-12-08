@@ -172,6 +172,7 @@
   function showApp() {
     $("#screen-login").classList.add("hidden");
     $("#screen-app").classList.remove("hidden");
+    document.body.classList.add("app-open");
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -418,6 +419,7 @@
   if (state.connected) {
     $("#screen-login").classList.add("hidden");
     $("#screen-app").classList.remove("hidden");
+    document.body.classList.add("app-open");
     renderAll();
   } else {
     $$(".theme-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === state.theme)));
