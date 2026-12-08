@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08090a" />
+<title>نور — نشر تلقائي لثريدز</title>
+<meta name="description" content="بوت ينشر آيات وأحاديث ونصايح دينية على حسابك في ثريدز كل ساعتين، بمحتوى جديد كل مرة." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%233ddc97'/%3E%3Ctext x='50' y='70' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23081014'%3E%D9%86%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="grain"></span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v2.5M12 18.5V21M4.2 12H3M21 12h-1.2M6.3 6.3 5.5 5.5M18.5 18.5l-.8-.8M17.7 6.3l.8-.8M5.5 18.5l.8-.8"/>
+        <circle cx="12" cy="12" r="4.2"/>
+      </svg>
+    </span>
+    <span class="brand-text">نور</span>
+  </a>
+
+  <div class="theme-switch" role="group" aria-label="شكل الموقع">
+    <button class="theme-btn" data-theme-set="dark" aria-label="داكن"><span class="dot dot-dark"></span><span class="theme-label">داكن</span></button>
+    <button class="theme-btn" data-theme-set="light" aria-label="فاتح"><span class="dot dot-light"></span><span class="theme-label">فاتح</span></button>
+    <button class="theme-btn" data-theme-set="gold" aria-label="ذهبي"><span class="dot dot-gold"></span><span class="theme-label">ذهبي</span></button>
+    <button class="theme-btn" data-theme-set="auto" aria-label="تلقائي"><span class="dot dot-auto"></span><span class="theme-label">تلقائي</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ شاشة الربط ============ -->
+  <section class="screen login" id="screen-login">
+    <div class="login-inner">
+      <span class="pill reveal" style="--d:0ms"><span class="live-dot"></span> شغال دلوقتي على حساب واحد</span>
+
+      <h1 class="reveal" style="--d:60ms">
+        انشر نور <span class="grad">وانت نايم</span>
+      </h1>
+
+      <p class="lead reveal" style="--d:120ms">
+        اربط حساب ثريدز بتاعك وخلّي الموقع ينشر آية أو حديث أو نصيحة بالعامية كل ساعتين،
+        كل بوست جديد ومختلف عن اللي قبله.
+      </p>
+
+      <button class="btn btn-threads reveal" style="--d:180ms" id="connectBtn">
+        <svg class="threads-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+        اربط حساب ثريدز
+      </button>
+
+      <div class="perks reveal" style="--d:240ms">
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          محتوى جديد كل مرة
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          الآيات متأكد منها
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          شغال 24 ساعة
+        </div>
+      </div>
+
+      <p class="hint reveal" style="--d:300ms">دوس على الزرار وشوف لوحة التحكم</p>
+    </div>
+  </section>
+
+  <!-- ============ لوحة التحكم ============ -->
+  <section class="screen app hidden" id="screen-app">
+
+    <div class="account-bar card reveal" style="--d:0ms">
+      <div class="account-main">
+        <div class="avatar" id="avatarBox">ي</div>
+        <div class="account-meta">
+          <div class="account-name" id="accName">يوسف</div>
+          <div class="account-handle" id="accHandle">@y0e0f</div>
+        </div>
+      </div>
+      <button class="chip-btn" id="switchAccount">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4 4 4"/><path d="M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+        تبديل
+      </button>
+    </div>
+
+    <div class="grid">
+
+      <!-- الحالة -->
+      <article class="card status-card reveal" style="--d:60ms" id="sec-status">
+        <div class="status-head">
+          <div>
+            <div class="status-state" id="stateText">شغال</div>
+            <div class="status-sub" id="stateSub">البوست الجاي بعد 1 ساعة و 24 دقيقة</div>
+          </div>
+          <button class="switch is-on" id="powerSwitch" role="switch" aria-checked="true" aria-label="تشغيل أو إيقاف النشر">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <div class="status-foot">
+          <div class="mini"><span class="mini-label">اتنشر</span><span class="mini-value" id="statPosted">12</span></div>
+          <div class="mini"><span class="mini-label">النهارده</span><span class="mini-value" id="statToday">4</span></div>
+          <div class="mini"><span class="mini-label">الفاصل</span><span class="mini-value" id="statInterval">ساعتين</span></div>
+        </div>
+      </article>
+
+      <!-- الإعدادات -->
+      <article class="card settings-card reveal" style="--d:120ms" id="sec-settings">
+        <h2 class="card-title">الإعدادات</h2>
+
+        <div class="field">
+          <label class="field-label">نوع المحتوى</label>
+          <div class="chips" id="typeChips" role="radiogroup" aria-label="نوع المحتوى">
+            <button class="chip active" data-type="mix" role="radio" aria-checked="true">خليط</button>
+            <button class="chip" data-type="quran" role="radio" aria-checked="false">آيات</button>
+            <button class="chip" data-type="hadith" role="radio" aria-checked="false">أحاديث</button>
+            <button class="chip" data-type="advice" role="radio" aria-checked="false">نصايح</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">ينشر كل</label>
+          <div class="segmented" id="intervalChips" role="radiogroup" aria-label="الفاصل الزمني">
+            <button class="seg" data-hours="1" role="radio" aria-checked="false">ساعة</button>
+            <button class="seg active" data-hours="2" role="radio" aria-checked="true">ساعتين</button>
+            <button class="seg" data-hours="4" role="radio" aria-checked="false">4 ساعات</button>
+            <button class="seg" data-hours="6" role="radio" aria-checked="false">6 ساعات</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <span>
+            <span class="toggle-title">تأكيد قبل النشر</span>
+            <span class="toggle-desc">يبعتلك البوست الأول توافق عليه</span>
+          </span>
+          <button class="switch switch-sm is-on" id="confirmSwitch" role="switch" aria-checked="true" aria-label="تأكيد قبل النشر">
+            <span class="switch-knob"></span>
+          </button>
+        </label>
+      </article>
+
+      <!-- المعاينة -->
+      <article class="card preview-card reveal" style="--d:180ms" id="sec-preview">
+        <div class="card-head">
+          <h2 class="card-title">معاينة البوست</h2>
+          <button class="icon-btn" id="regenBtn" aria-label="بوست جديد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+
+        <div class="post" id="postPreview">
+          <div class="post-head">
+            <div class="avatar avatar-sm">ي</div>
+            <div class="post-user">
+              <span class="post-name">y0e0f</span>
+              <span class="post-time" id="postTime">الآن</span>
+            </div>
+            <svg class="post-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+          </div>
+          <div class="post-body" id="postBody">
+            <p>وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا</p>
+            <p>سورة الطلاق</p>
+            <p>لو خايف من حاجة خليك مطمن ربنا بيدبرلك أحسن منها وانت مش حاسس</p>
+          </div>
+          <div class="post-actions">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+          </div>
+        </div>
+
+        <div class="preview-actions">
+          <button class="btn btn-ghost" id="newPostBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            بوست جديد
+          </button>
+          <button class="btn btn-primary" id="publishBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+            انشر الآن
+          </button>
+        </div>
+      </article>
+
+      <!-- السجل -->
+      <article class="card history-card reveal" style="--d:240ms" id="sec-history">
+        <div class="card-head">
+          <h2 class="card-title">السجل</h2>
+          <span class="count-badge" id="historyCount">3</span>
+        </div>
+        <ul class="history" id="historyList"></ul>
+        <p class="empty hidden" id="historyEmpty">مفيش بوستات لسه</p>
+      </article>
+
+    </div>
+
+    <footer class="foot">
+      <span>نور</span>
+      <span class="foot-sep"></span>
+      <span>بيشتغل على ثريدز</span>
+      <svg class="threads-icon foot-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+    </footer>
+
+  </section>
+
+</main>
+
+<!-- nav للموبايل -->
+<nav class="tabbar" id="tabbar" aria-label="تنقل">
+  <button class="tab active" data-goto="sec-status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 21V12h6v9"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="tab" data-goto="sec-preview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+    <span>المعاينة</span>
+  </button>
+  <button class="tab" data-goto="sec-history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v6h6"/><path d="M3.5 9a9 9 0 1 0 2.1-3.4L3 9"/><path d="M12 8v4l3 2"/></svg>
+    <span>السجل</span>
+  </button>
+  <button class="tab" data-goto="sec-settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>الإعدادات</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
